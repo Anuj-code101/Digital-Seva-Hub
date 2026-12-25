@@ -97,6 +97,7 @@ main { padding: 25px 6% 55px; }
   gap: 8px;
   flex-wrap: wrap;
   margin: 18px 0 25px;
+  
 }
 .filter {
   border: 1px solid #d0d5dd;
@@ -114,6 +115,8 @@ main { padding: 25px 6% 55px; }
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
   gap: 18px;
+  align-items: start;
+
 }
 .card {
   background: var(--card);
@@ -124,6 +127,7 @@ main { padding: 25px 6% 55px; }
   display: flex;
   flex-direction: column;
   transition: .2s;
+  align-self: start;
 }
 .card:hover {
   transform: translateY(-4px);
@@ -158,6 +162,7 @@ main { padding: 25px 6% 55px; }
   background: var(--primary);
   color: rgb(241, 232, 232);
   font-weight: bold;
+  
 }
 .btn:hover { background: #227c22; }
 .empty { display: none; text-align: center; padding: 35px; }
@@ -293,7 +298,6 @@ h1 {
   </div>
 </footer>
 
-
 <script>
 const services = [
   {
@@ -301,6 +305,7 @@ const services = [
     icon: "💳",
     category: "Identity",
     desc: "Naya PAN, correction and anya PAN services.",
+    details: "PAN is a unique 10-character alphanumeric number issued by the Income Tax Department. It is used for tax-related and certain financial transactions. Applicants should check eligibility, documents and fees on the official portal before applying.",
     url: "https://onlineservices.proteantech.in/paam/endUserRegisterContact.html"
   },
   {
@@ -308,20 +313,23 @@ const services = [
     icon: "📊",
     category: "Finance",
     desc: "Income tax portal and e-PAN sambandhit services.",
+    details: "The Income Tax e-Filing portal allows taxpayers to file Income Tax Returns, check refund status, download tax-related documents, verify returns and access various online tax services. Users should check the latest rules, deadlines and instructions on the official portal.",
     url: "https://www.incometax.gov.in/"
   },
   {
     name: "Aadhaar / UIDAI",
-    icon: "🪪 ",
-    category: "Identity", 
+    icon: "🪪",
+    category: "Identity",
     desc: "Aadhaar download, updates and official information.",
-    url: "https://myaadhaar.uidai.gov.in/"
+    details: "UIDAI provides Aadhaar-related services, including information about Aadhaar enrolment, updates, verification and other facilities. Users can visit the official website for guidelines and available services.",
+    url: "https://uidai.gov.in/"
   },
   {
     name: "Ayushman card Apply",
     icon: "🪪",
     category: "Identity",
     desc: "Ayushman card download, and Check status.",
+    details: "Ayushman Bharat PM-JAY provides eligible beneficiaries access to health coverage for approved hospital treatments. Users can check their eligibility, access beneficiary services and download their Ayushman Card through the official portal.",
     url: "https://beneficiary.nha.gov.in/"
   },
   {
@@ -329,6 +337,7 @@ const services = [
     icon: "🗳️",
     category: "Identity",
     desc: "Voter registration, correction and voter services.",
+    details: "The Voters' Services Portal provides facilities related to voter registration, correction of voter details, application status and electoral information. Users can check their eligibility and application requirements on the official portal.",
     url: "https://voters.eci.gov.in/"
   },
   {
@@ -336,6 +345,7 @@ const services = [
     icon: "🛂",
     category: "Identity",
     desc: "Passport application and appointment services.",
+    details: "Passport Seva provides online passport-related services, including new passport applications, re-issue applications, appointment information and application tracking. Applicants should follow the latest official instructions.",
     url: "https://www.passportindia.gov.in/"
   },
   {
@@ -343,6 +353,7 @@ const services = [
     icon: "📁",
     category: "Identity",
     desc: "Digital documents and issued certificates.",
+    details: "DigiLocker is a digital document platform that allows users to access and store documents and certificates issued by participating organisations. Users can also verify documents through supported services.",
     url: "https://www.digilocker.gov.in/"
   },
   {
@@ -350,6 +361,7 @@ const services = [
     icon: "🚘",
     category: "Transport",
     desc: "Driving licence and transport-related services.",
+    details: "The Parivahan portal provides transport-related services, including driving licence applications, renewals, learner licence facilities and application status. Available services depend on the state and applicable rules.",
     url: "https://parivahan.gov.in/"
   },
   {
@@ -357,6 +369,7 @@ const services = [
     icon: "🚗",
     category: "Transport",
     desc: "Vehicle registration and sambandhit services.",
+    details: "The Vahan portal provides online vehicle-related facilities, including registration information, vehicle services and access to supported transport transactions. Users should check the availability of services for their state.",
     url: "https://vahan.parivahan.gov.in/"
   },
   {
@@ -364,6 +377,7 @@ const services = [
     icon: "🧾",
     category: "Finance",
     desc: "GST registration, returns and tax services.",
+    details: "The GST portal provides services related to Goods and Services Tax, including taxpayer registration, return filing, payment facilities and GST-related information. Users should follow the latest GST rules and official instructions.",
     url: "https://www.gst.gov.in/"
   },
   {
@@ -371,6 +385,7 @@ const services = [
     icon: "🏢",
     category: "Government",
     desc: "Provident fund and employee services.",
+    details: "The EPFO portal provides services related to Employees' Provident Fund, including member account information, passbook facilities, claim services and employer-related information. Access may require UAN and authentication.",
     url: "https://www.epfindia.gov.in/"
   },
   {
@@ -378,6 +393,7 @@ const services = [
     icon: "👷",
     category: "Government",
     desc: "Apply Online and Download  services.",
+    details: "The e-Shram portal is designed to support the registration of eligible unorganised workers. It provides information about registration, profile updates and available worker-related facilities.",
     url: "https://eshram.gov.in/"
   },
   {
@@ -385,6 +401,7 @@ const services = [
     icon: "🌾",
     category: "Government",
     desc: "Farmer scheme information and beneficiary services.",
+    details: "The PM-KISAN portal provides information and online facilities related to the Pradhan Mantri Kisan Samman Nidhi scheme, including beneficiary status, registration information and payment-related updates.",
     url: "https://pmkisan.gov.in/"
   },
   {
@@ -392,6 +409,7 @@ const services = [
     icon: "🎓",
     category: "Other",
     desc: "Scholarship schemes and application information.",
+    details: "The National Scholarship Portal provides information and online facilities for various government scholarship schemes. Students can check scheme details, eligibility conditions, application status and official notifications.",
     url: "https://scholarships.gov.in/"
   },
   {
@@ -399,6 +417,7 @@ const services = [
     icon: "🗳️",
     category: "Government",
     desc: "india Post.",
+    details: "The National Government Services Portal helps users discover government services from different departments. It provides information and links to online services, application facilities and official government resources.",
     url: "https://www.indiapost.gov.in/.com"
   }
 ];
@@ -429,6 +448,12 @@ function renderServices() {
       <div class="icon">${service.icon}</div>
       <h3>${escapeHTML(service.name)}</h3>
       <p>${escapeHTML(service.desc)}</p>
+      ${service.details ? `
+  <details class="service-info">
+    <summary>Read More +</summary>s
+    <p>${escapeHTML(service.details)}</p>
+  </details>
+` : ""}
       <span class="tag">${escapeHTML(service.category)}</span>
       <a class="btn"
          href="${safeURL(service.url)}"
@@ -494,10 +519,15 @@ renderServices();
     </a>
 
     <a href="mailto:anujgs2020@gmail.com">
-      <img src="https://cdn -icons-png.flaticon.com/512/732/732200.png"
-           alt="Gmail logo">
-      <span>anujgs2020@gmail.com</span>
-    </a>
+    <img
+        src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+        alt="Gmail Logo"
+        width="24"
+        height="24"
+        style="display:inline-block; vertical-align:middle; object-fit:contain;"
+    >
+    <span>anujgs2020@gmail.com</span>
+</a>
 
     <a href="https://www.instagram.com/anuj.vish101/"
        target="_blank" rel="noopener noreferrer">
@@ -564,7 +594,9 @@ renderServices();
     max-width: 95%;
     overflow-wrap: anywhere;
   }
+  
 }
+
 </style>
 <script>
 function updateClock() {
@@ -589,3 +621,27 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 0000);
 </script>
+<style>
+  .card .service-info summary {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: white !important;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    transition: 0.3s ease;
+}
+
+.card .service-info summary::-webkit-details-marker {
+    display: none;
+}
+
+.card .service-info summary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9) !important;
+}
+.footer-links a {
+    color: #ffffff !important;
+}
+</style>
